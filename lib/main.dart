@@ -120,7 +120,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       top: 88,
-      right: 24,
+      right: 12,
       child: Column(
         children: List<Widget>.generate(5, (index) {
           const labels = <String>['上', '中', '下', '上中', '中下'];
@@ -129,7 +129,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.only(bottom: index == labels.length - 1 ? 0 : 8),
             child: SizedBox(
-              width: 56,
+              width: 44,
               height: 36,
               child: OutlinedButton(
                 onPressed: () => _setWhiteboardLayout(sectionIndex, visibleSectionCount),
