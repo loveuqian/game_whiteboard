@@ -96,14 +96,18 @@ class WhiteboardHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
-      color: whiteboardColor,
-      child: Stack(
-        children: <Widget>[
-          SizedBox.expand(),
-          _YDHiddenCloseButton(),
-          _YDWhiteboardSectionButtons(),
-        ],
+    // [YDWhiteboard] 白板区域只支持鼠标操作,排除焦点后 Tab 与方向键不会选中内部控件,回车和空格也无法误触发
+    return const ExcludeFocus(
+      excluding: true,
+      child: ColoredBox(
+        color: whiteboardColor,
+        child: Stack(
+          children: <Widget>[
+            SizedBox.expand(),
+            _YDHiddenCloseButton(),
+            _YDWhiteboardSectionButtons(),
+          ],
+        ),
       ),
     );
   }
