@@ -120,7 +120,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       top: 88,
-      right: 12,
+      right: 4,
       child: Column(
         children: List<Widget>.generate(5, (index) {
           const labels = <String>['上', '中', '下', '上中', '中下'];
@@ -129,8 +129,8 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.only(bottom: index == labels.length - 1 ? 0 : 8),
             child: SizedBox(
-              width: 44,
-              height: 36,
+              width: 24,
+              height: 24,
               child: OutlinedButton(
                 onPressed: () => _setWhiteboardLayout(sectionIndex, visibleSectionCount),
                 style: OutlinedButton.styleFrom(
@@ -138,6 +138,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
                   foregroundColor: Colors.black.withAlpha(160),
                   side: BorderSide(color: Colors.black.withAlpha(35)),
                   padding: EdgeInsets.zero,
+                  textStyle: const TextStyle(fontSize: 10),
                 ),
                 child: Text(labels[index]),
               ),
@@ -158,8 +159,8 @@ class _YDHiddenCloseButton extends StatefulWidget {
 
 class _YDHiddenCloseButtonState extends State<_YDHiddenCloseButton> with SingleTickerProviderStateMixin {
   static const Duration _closeDuration = Duration(seconds: 2);
-  static const double _buttonSize = 56;
-  static const double _progressStrokeWidth = 3;
+  static const double _buttonSize = 24;
+  static const double _progressStrokeWidth = 2;
 
   late final AnimationController _progressController;
   Timer? _closeTimer;
@@ -224,7 +225,7 @@ class _YDHiddenCloseButtonState extends State<_YDHiddenCloseButton> with SingleT
   Widget build(BuildContext context) {
     return Positioned(
       top: 24,
-      right: 24,
+      right: 4,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
@@ -267,7 +268,7 @@ class _YDHiddenCloseButtonState extends State<_YDHiddenCloseButton> with SingleT
                     ),
                     Icon(
                       Icons.stop,
-                      size: 22,
+                      size: 14,
                       color: Colors.red.withAlpha(_isPressing ? 180 : 80),
                     ),
                   ],
