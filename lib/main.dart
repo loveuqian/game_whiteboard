@@ -119,7 +119,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: 88,
+      top: 80,
       right: 4,
       child: Column(
         children: List<Widget>.generate(5, (index) {
@@ -130,7 +130,7 @@ class _YDWhiteboardSectionButtons extends StatelessWidget {
             padding: EdgeInsets.only(bottom: index == labels.length - 1 ? 0 : 8),
             child: SizedBox(
               width: 24,
-              height: 24,
+              height: 48,
               child: OutlinedButton(
                 onPressed: () => _setWhiteboardLayout(sectionIndex, visibleSectionCount),
                 style: OutlinedButton.styleFrom(
@@ -159,7 +159,8 @@ class _YDHiddenCloseButton extends StatefulWidget {
 
 class _YDHiddenCloseButtonState extends State<_YDHiddenCloseButton> with SingleTickerProviderStateMixin {
   static const Duration _closeDuration = Duration(seconds: 2);
-  static const double _buttonSize = 24;
+  static const double _buttonWidth = 24;
+  static const double _buttonHeight = 48;
   static const double _progressStrokeWidth = 2;
 
   late final AnimationController _progressController;
@@ -235,28 +236,29 @@ class _YDHiddenCloseButtonState extends State<_YDHiddenCloseButton> with SingleT
             animation: _progressController,
             builder: (context, child) {
               return SizedBox(
-                width: _buttonSize,
-                height: _buttonSize,
+                width: _buttonWidth,
+                height: _buttonHeight,
                 child: Stack(
                   alignment: Alignment.center,
                   children: <Widget>[
                     DecoratedBox(
                       decoration: BoxDecoration(
                         color: Colors.red.withAlpha(_isPressing ? 34 : 18),
-                        shape: BoxShape.circle,
+                        shape: BoxShape.rectangle,
+                        borderRadius: BorderRadius.circular(_buttonWidth / 2),
                         border: Border.all(
                           color: Colors.red.withAlpha(35),
                           width: 1,
                         ),
                       ),
                       child: const SizedBox(
-                        width: _buttonSize,
-                        height: _buttonSize,
+                        width: _buttonWidth,
+                        height: _buttonHeight,
                       ),
                     ),
                     SizedBox(
-                      width: _buttonSize,
-                      height: _buttonSize,
+                      width: _buttonWidth,
+                      height: _buttonHeight,
                       child: CircularProgressIndicator(
                         value: _progressController.value,
                         strokeWidth: _progressStrokeWidth,
